@@ -43,6 +43,7 @@ users:authentication_token;
 people:guid;
 people:diaspora_handle;
 people:owner_id;
+profiles:person_id;
 posts:guid;
 comments:guid;
 photos:guid;
