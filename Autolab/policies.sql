@@ -50,6 +50,8 @@ SELECT `groups`.* FROM `groups`, assessment_user_data, course_user_data o, cours
 -- TODO(zhangwen): The application also seems fine with showing attachments of assessments that haven't started...
 -- SELECT attachments.* FROM attachments, courses, course_user_data WHERE attachments.released = true AND courses.id = course_user_data.course_id AND courses.id = attachments.course_id AND course_user_data.user_id = _MY_UID AND courses.disabled = false;
 SELECT attachments.* FROM attachments, courses, course_user_data WHERE courses.id = course_user_data.course_id AND courses.id = attachments.course_id AND course_user_data.user_id = _MY_UID AND courses.disabled = false;
+-- ADDED MISSING: an instructor is allowed to view all attachments.
+-- SELECT attachments.* FROM attachments, course_user_data WHERE attachments.course_id = course_user_data.course_id AND course_user_data.user_id = _MY_UID AND course_user_data.instructor = true;
 
 -- Within an accessible course, Autolab allows the user to distinguish between a nonexistent submission ID vs an
 -- existing one that the user has no access to.
@@ -91,26 +93,4 @@ SELECT score_adjustments.* FROM score_adjustments;
 -- application change.
 SELECT scheduler.* FROM scheduler;
 
-SELECT schema_migrations.* FROM schema_migrations;
-
-SELECT risk_conditions.* FROM risk_conditions, course_user_data WHERE risk_conditions.course_id = course_user_data.course_id AND course_user_data.user_id = _MY_UID AND course_user_data.instructor = true;
 SELECT watchlist_instances.* FROM watchlist_instances, course_user_data WHERE watchlist_instances.course_id = course_user_data.course_id AND course_user_data.user_id = _MY_UID AND course_user_data.instructor = true;
-SELECT autograders.* FROM autograders, assessments, course_user_data WHERE autograders.assessment_id = assessments.id AND assessments.course_id = course_user_data.course_id AND course_user_data.user_id = _MY_UID AND course_user_data.instructor = true;
-
-SELECT o.* FROM users o, users me WHERE me.id = _MY_UID AND me.administrator = true;
-SELECT course_user_data.* FROM course_user_data, users WHERE users.id = _MY_UID AND users.administrator = true;
-SELECT courses.* FROM courses, users WHERE users.id = _MY_UID AND users.administrator = true;
-SELECT announcements.* FROM announcements, users WHERE users.id = _MY_UID AND users.administrator = true;
-SELECT assessments.* FROM assessments, users WHERE users.id = _MY_UID AND users.administrator = true;
-SELECT assessment_user_data.* FROM assessment_user_data, users WHERE users.id = _MY_UID AND users.administrator = true;
-SELECT `groups`.* FROM `groups`, users WHERE users.id = _MY_UID AND users.administrator = true;
-SELECT attachments.* FROM attachments, users WHERE users.id = _MY_UID AND users.administrator = true;
-SELECT submissions.* FROM submissions, users WHERE users.id = _MY_UID AND users.administrator = true;
-SELECT annotations.* FROM annotations, users WHERE users.id = _MY_UID AND users.administrator = true;
-SELECT scores.* FROM scores, users WHERE users.id = _MY_UID AND users.administrator = true;
-SELECT extensions.* FROM extensions, users WHERE users.id = _MY_UID AND users.administrator = true;
-SELECT scoreboards.* FROM scoreboards, users WHERE users.id = _MY_UID AND users.administrator = true;
-SELECT problems.* FROM problems, users WHERE users.id = _MY_UID AND users.administrator = true;
-SELECT risk_conditions.* FROM risk_conditions, users WHERE users.id = _MY_UID AND users.administrator = true;
-SELECT watchlist_instances.* FROM watchlist_instances, users WHERE users.id = _MY_UID AND users.administrator = true;
-SELECT autograders.* FROM autograders, users WHERE users.id = _MY_UID AND users.administrator = true;
