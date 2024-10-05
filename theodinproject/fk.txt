@@ -1,0 +1,17 @@
+courses.path_id:paths.id;
+flags.flagger_id:users.id;
+flags.project_submission_id:project_submissions.id;
+flags.resolved_by_id:users.id;
+lesson_completions.user_id:users.id;
+lesson_completions.lesson_id:lessons.id;
+lessons.section_id:sections.id;
+notifications.recipient_id:users.id;
+path_prerequisites.path_id:paths.id;
+path_prerequisites.prerequisite_id:paths.id;
+project_submissions.user_id:users.id;
+project_submissions.lesson_id:lessons.id;
+sections.course_id:courses.id;
+user_providers.user_id:users.id;
+users.path_id:paths.id;
+votes.votable_id:project_submissions.id;
+votes.voter_id:users.id;

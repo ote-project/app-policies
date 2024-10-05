@@ -1,0 +1,476 @@
+2024-09-30 14:56:00,372 INFO [sbt-bg-threads-1] e.b.c.n.p.c.MainConfig$ [MainConfig.scala:89] Loaded config from /home/ubuntu/dse/examples/theodinproject_sitemap_index.conf:
+MainConfig(
+  db = Some(
+    value = MainDbSchemaConfig(
+      jdbcUrl = "jdbc:mysql://localhost:3306/theodinproject_test?useSSL=false&allowPublicKeyRetrieval=true&useUnicode=true&character_set_server=utf8mb4&collation_server=utf8mb4_bin,theodinproject_test",
+      jdbcDriverClass = "com.mysql.cj.jdbc.Driver",
+      userName = "theodinproject",
+      password = "12345678",
+      tblNameIgnoreRegexes = Some(value = List("ar_internal_metadata", "schema_migrations")),
+      constraints = Some(
+        value = List(
+          Unique(tbl = "admin_flashes", cols = List("id")),
+          Unique(tbl = "courses", cols = List("id")),
+          Unique(tbl = "flags", cols = List("id")),
+          Unique(tbl = "friendly_id_slugs", cols = List("id")),
+          Unique(tbl = "lesson_completions", cols = List("id")),
+          Unique(tbl = "lessons", cols = List("id")),
+          Unique(tbl = "notifications", cols = List("id")),
+          Unique(tbl = "path_prerequisites", cols = List("id")),
+          Unique(tbl = "paths", cols = List("id")),
+          Unique(tbl = "points", cols = List("id")),
+          Unique(tbl = "project_submissions", cols = List("id")),
+          Unique(tbl = "sections", cols = List("id")),
+          Unique(tbl = "success_stories", cols = List("id")),
+          Unique(tbl = "user_providers", cols = List("id")),
+          Unique(tbl = "users", cols = List("id")),
+          Unique(tbl = "votes", cols = List("id")),
+          Unique(tbl = "courses", cols = List("identifier_uuid")),
+          Unique(tbl = "friendly_id_slugs", cols = List("slug", "sluggable_type", "scope")),
+          Unique(tbl = "lesson_completions", cols = List("lesson_id", "user_id")),
+          Unique(tbl = "lessons", cols = List("identifier_uuid", "section_id")),
+          Unique(tbl = "lessons", cols = List("slug", "section_id")),
+          Unique(tbl = "path_prerequisites", cols = List("path_id", "prerequisite_id")),
+          Unique(tbl = "paths", cols = List("identifier_uuid")),
+          Unique(tbl = "paths", cols = List("slug")),
+          Unique(tbl = "points", cols = List("discord_id")),
+          Unique(tbl = "project_submissions", cols = List("user_id", "lesson_id")),
+          Unique(tbl = "sections", cols = List("identifier_uuid")),
+          Unique(tbl = "users", cols = List("email")),
+          Unique(tbl = "users", cols = List("confirmation_token")),
+          Unique(tbl = "users", cols = List("reset_password_token")),
+          ForeignKeyNonNull(fromTbl = "courses", fromCol = "path_id", toTbl = "paths", toCol = "id"),
+          ForeignKeyNonNull(
+            fromTbl = "flags",
+            fromCol = "flagger_id",
+            toTbl = "users",
+            toCol = "id"
+          ),
+          ForeignKeyNonNull(
+            fromTbl = "flags",
+            fromCol = "project_submission_id",
+            toTbl = "project_submissions",
+            toCol = "id"
+          ),
+          ForeignKey(fromTbl = "flags", fromCol = "resolved_by_id", toTbl = "users", toCol = "id"),
+          ForeignKeyNonNull(
+            fromTbl = "lesson_completions",
+            fromCol = "user_id",
+            toTbl = "users",
+            toCol = "id"
+          ),
+          ForeignKeyNonNull(
+            fromTbl = "lesson_completions",
+            fromCol = "lesson_id",
+            toTbl = "lessons",
+            toCol = "id"
+          ),
+          ForeignKeyNonNull(
+            fromTbl = "lessons",
+            fromCol = "section_id",
+            toTbl = "sections",
+            toCol = "id"
+          ),
+          OneOfString(tbl = "notifications", col = "recipient_type", allowedValues = List("User")),
+          ForeignKeyNonNull(
+            fromTbl = "notifications",
+            fromCol = "recipient_id",
+            toTbl = "users",
+            toCol = "id"
+          ),
+          ForeignKeyNonNull(
+            fromTbl = "path_prerequisites",
+            fromCol = "path_id",
+            toTbl = "paths",
+            toCol = "id"
+          ),
+          ForeignKeyNonNull(
+            fromTbl = "path_prerequisites",
+            fromCol = "prerequisite_id",
+            toTbl = "paths",
+            toCol = "id"
+          ),
+          ForeignKeyNonNull(
+            fromTbl = "project_submissions",
+            fromCol = "user_id",
+            toTbl = "users",
+            toCol = "id"
+          ),
+          ForeignKeyNonNull(
+            fromTbl = "project_submissions",
+            fromCol = "lesson_id",
+            toTbl = "lessons",
+            toCol = "id"
+          ),
+          ForeignKeyNonNull(
+            fromTbl = "sections",
+            fromCol = "course_id",
+            toTbl = "courses",
+            toCol = "id"
+          ),
+          ForeignKeyNonNull(
+            fromTbl = "user_providers",
+            fromCol = "user_id",
+            toTbl = "users",
+            toCol = "id"
+          ),
+          ForeignKeyNonNull(fromTbl = "users", fromCol = "path_id", toTbl = "paths", toCol = "id"),
+          NonNull(tbl = "votes", col = "votable_type"),
+          OneOfString(
+            tbl = "votes",
+            col = "votable_type",
+            allowedValues = List("ProjectSubmission")
+          ),
+          ForeignKeyNonNull(
+            fromTbl = "votes",
+            fromCol = "votable_id",
+            toTbl = "project_submissions",
+            toCol = "id"
+          ),
+          NonNull(tbl = "votes", col = "voter_type"),
+          OneOfString(tbl = "votes", col = "voter_type", allowedValues = List("User")),
+          ForeignKeyNonNull(fromTbl = "votes", fromCol = "voter_id", toTbl = "users", toCol = "id"),
+          NonNull(tbl = "admin_flashes", col = "message"),
+          StringIsNotEmpty(tbl = "admin_flashes", col = "message"),
+          NonNull(tbl = "admin_flashes", col = "expires"),
+          NonNull(tbl = "courses", col = "title"),
+          NonNull(tbl = "courses", col = "position"),
+          NonNull(tbl = "lessons", col = "content"),
+          StringIsNotEmpty(tbl = "flags", col = "reason"),
+          OneOfInt(tbl = "flags", col = "status", allowedValues = List(0L, 1L)),
+          OneOfInt(tbl = "flags", col = "taken_action", allowedValues = List(0L, 1L, 2L, 3L)),
+          NonNull(tbl = "paths", col = "title"),
+          StringIsNotEmpty(tbl = "paths", col = "title"),
+          NonNull(tbl = "paths", col = "description"),
+          StringIsNotEmpty(tbl = "paths", col = "description"),
+          NonNull(tbl = "paths", col = "position"),
+          NonNull(tbl = "project_submissions", col = "repo_url"),
+          StringIsNotEmpty(tbl = "project_submissions", col = "repo_url"),
+          NonNull(tbl = "sections", col = "title"),
+          NonNull(tbl = "users", col = "username"),
+          StringIsNotEmpty(tbl = "users", col = "username"),
+          QueryIsSetContainedIn(
+            sql1 = "SELECT `id`, `lesson_identifier_uuid` FROM `lesson_completions`",
+            sql2 = "SELECT `lesson_completions`.`id`, `lessons`.`identifier_uuid` FROM `lesson_completions` INNER JOIN `lessons` ON `lesson_completions`.`lesson_id` = `lessons`.`id`"
+          ),
+          QueryIsSetContainedIn(
+            sql1 = "SELECT `id`, `course_id` FROM `lesson_completions`",
+            sql2 = "SELECT `lesson_completions`.`id`, `sections`.`course_id` FROM `lesson_completions` INNER JOIN `lessons` ON `lesson_completions`.`lesson_id` = `lessons`.`id` INNER JOIN `sections` ON `lessons`.`section_id` = `sections`.`id`"
+          ),
+          QueryIsSetContainedIn(
+            sql1 = "SELECT `id`, `path_id` FROM `lesson_completions`",
+            sql2 = "SELECT `lesson_completions`.`id`, `courses`.`path_id` FROM `lesson_completions` INNER JOIN `lessons` ON `lesson_completions`.`lesson_id` = `lessons`.`id` INNER JOIN `sections` ON `lessons`.`section_id` = `sections`.`id` INNER JOIN `courses` ON `sections`.`course_id` = `courses`.`id`"
+          ),
+          NonNull(tbl = "admin_flashes", col = "created_at"),
+          NonNull(tbl = "courses", col = "created_at"),
+          NonNull(tbl = "flags", col = "created_at"),
+          NonNull(tbl = "lesson_completions", col = "created_at"),
+          NonNull(tbl = "lessons", col = "created_at"),
+          NonNull(tbl = "notifications", col = "created_at"),
+          NonNull(tbl = "path_prerequisites", col = "created_at"),
+          NonNull(tbl = "paths", col = "created_at"),
+          NonNull(tbl = "project_submissions", col = "created_at"),
+          NonNull(tbl = "sections", col = "created_at"),
+          NonNull(tbl = "success_stories", col = "created_at"),
+          NonNull(tbl = "user_providers", col = "created_at"),
+          NonNull(tbl = "users", col = "created_at"),
+          NonNull(tbl = "votes", col = "created_at"),
+          NonNull(tbl = "admin_flashes", col = "updated_at"),
+          NonNull(tbl = "courses", col = "updated_at"),
+          NonNull(tbl = "flags", col = "updated_at"),
+          NonNull(tbl = "lesson_completions", col = "updated_at"),
+          NonNull(tbl = "lessons", col = "updated_at"),
+          NonNull(tbl = "notifications", col = "updated_at"),
+          NonNull(tbl = "path_prerequisites", col = "updated_at"),
+          NonNull(tbl = "paths", col = "updated_at"),
+          NonNull(tbl = "project_submissions", col = "updated_at"),
+          NonNull(tbl = "sections", col = "updated_at"),
+          NonNull(tbl = "success_stories", col = "updated_at"),
+          NonNull(tbl = "user_providers", col = "updated_at"),
+          NonNull(tbl = "users", col = "updated_at"),
+          NonNull(tbl = "votes", col = "updated_at"),
+          OneOfString(
+            tbl = "users",
+            col = "email",
+            allowedValues = List("foo@example.com", "bar@example.com", "baz@example.com")
+          ),
+          NullableStringsNotEmpty()
+        )
+      )
+    )
+  ),
+  sut = MainSutConfig(
+    commandLineBase = List(
+      "/home/ubuntu/dse/jruby/bin/ruby",
+      "-Xconsistent.hashing=true",
+      "/home/ubuntu/dse/theodinproject/bin/rspec_dse",
+      "spec/controllers/invoke_all_controller_spec.rb"
+    ),
+    commandLineAddition = List("--example", "SitemapController#index"),
+    cwd = Some(value = "/home/ubuntu/dse/theodinproject"),
+    mode = Socket
+  ),
+  solver = Some(
+    value = MainConcolicSolverConfig(
+      tblRowBound = 2,
+      queryRowBound = Some(value = 1),
+      doRecomputeInversions = None,
+      isQueryRowBoundStrict = None
+    )
+  ),
+  scalarInputs = List(
+    ScalarInput(name = "now", vk = Timestamp, constraints = None),
+    ScalarInput(name = "user_id", vk = Long, constraints = None)
+  )
+)
+2024-09-30 14:56:00,915 INFO [sbt-bg-threads-1] e.b.c.n.p.c.PrintDbConstraints4Blockaid$ [PrintDbConstraints4Blockaid.scala:51] Unsupported constraint: OneOfString(notifications,recipient_type,List(User))
+2024-09-30 14:56:00,916 INFO [sbt-bg-threads-1] e.b.c.n.p.c.PrintDbConstraints4Blockaid$ [PrintDbConstraints4Blockaid.scala:51] Unsupported constraint: OneOfString(votes,votable_type,List(ProjectSubmission))
+2024-09-30 14:56:00,917 INFO [sbt-bg-threads-1] e.b.c.n.p.c.PrintDbConstraints4Blockaid$ [PrintDbConstraints4Blockaid.scala:51] Unsupported constraint: OneOfString(votes,voter_type,List(User))
+2024-09-30 14:56:00,917 INFO [sbt-bg-threads-1] e.b.c.n.p.c.PrintDbConstraints4Blockaid$ [PrintDbConstraints4Blockaid.scala:51] Unsupported constraint: StringIsNotEmpty(admin_flashes,message)
+2024-09-30 14:56:00,918 INFO [sbt-bg-threads-1] e.b.c.n.p.c.PrintDbConstraints4Blockaid$ [PrintDbConstraints4Blockaid.scala:51] Unsupported constraint: StringIsNotEmpty(flags,reason)
+2024-09-30 14:56:00,918 INFO [sbt-bg-threads-1] e.b.c.n.p.c.PrintDbConstraints4Blockaid$ [PrintDbConstraints4Blockaid.scala:51] Unsupported constraint: OneOfInt(flags,status,List(0, 1))
+2024-09-30 14:56:00,919 INFO [sbt-bg-threads-1] e.b.c.n.p.c.PrintDbConstraints4Blockaid$ [PrintDbConstraints4Blockaid.scala:51] Unsupported constraint: OneOfInt(flags,taken_action,List(0, 1, 2, 3))
+2024-09-30 14:56:00,919 INFO [sbt-bg-threads-1] e.b.c.n.p.c.PrintDbConstraints4Blockaid$ [PrintDbConstraints4Blockaid.scala:51] Unsupported constraint: StringIsNotEmpty(paths,title)
+2024-09-30 14:56:00,919 INFO [sbt-bg-threads-1] e.b.c.n.p.c.PrintDbConstraints4Blockaid$ [PrintDbConstraints4Blockaid.scala:51] Unsupported constraint: StringIsNotEmpty(paths,description)
+2024-09-30 14:56:00,919 INFO [sbt-bg-threads-1] e.b.c.n.p.c.PrintDbConstraints4Blockaid$ [PrintDbConstraints4Blockaid.scala:51] Unsupported constraint: StringIsNotEmpty(project_submissions,repo_url)
+2024-09-30 14:56:00,920 INFO [sbt-bg-threads-1] e.b.c.n.p.c.PrintDbConstraints4Blockaid$ [PrintDbConstraints4Blockaid.scala:51] Unsupported constraint: StringIsNotEmpty(users,username)
+2024-09-30 14:56:00,920 INFO [sbt-bg-threads-1] e.b.c.n.p.c.PrintDbConstraints4Blockaid$ [PrintDbConstraints4Blockaid.scala:51] Unsupported constraint: OneOfString(users,email,List(foo@example.com, bar@example.com, baz@example.com))
+2024-09-30 14:56:00,920 INFO [sbt-bg-threads-1] e.b.c.n.p.c.PrintDbConstraints4Blockaid$ [PrintDbConstraints4Blockaid.scala:51] Unsupported constraint: NullableStringsNotEmpty()
+2024-09-30 15:34:02,326 INFO [sbt-bg-threads-1] e.b.c.n.p.c.MainConfig$ [MainConfig.scala:89] Loaded config from /home/ubuntu/dse/examples/theodinproject_sitemap_index.conf:
+MainConfig(
+  db = Some(
+    value = MainDbSchemaConfig(
+      jdbcUrl = "jdbc:mysql://localhost:3306/theodinproject_test?useSSL=false&allowPublicKeyRetrieval=true&useUnicode=true&character_set_server=utf8mb4&collation_server=utf8mb4_bin,theodinproject_test",
+      jdbcDriverClass = "com.mysql.cj.jdbc.Driver",
+      userName = "theodinproject",
+      password = "12345678",
+      tblNameIgnoreRegexes = Some(value = List("ar_internal_metadata", "schema_migrations")),
+      constraints = Some(
+        value = List(
+          Unique(tbl = "admin_flashes", cols = List("id")),
+          Unique(tbl = "courses", cols = List("id")),
+          Unique(tbl = "flags", cols = List("id")),
+          Unique(tbl = "friendly_id_slugs", cols = List("id")),
+          Unique(tbl = "lesson_completions", cols = List("id")),
+          Unique(tbl = "lessons", cols = List("id")),
+          Unique(tbl = "notifications", cols = List("id")),
+          Unique(tbl = "path_prerequisites", cols = List("id")),
+          Unique(tbl = "paths", cols = List("id")),
+          Unique(tbl = "points", cols = List("id")),
+          Unique(tbl = "project_submissions", cols = List("id")),
+          Unique(tbl = "sections", cols = List("id")),
+          Unique(tbl = "success_stories", cols = List("id")),
+          Unique(tbl = "user_providers", cols = List("id")),
+          Unique(tbl = "users", cols = List("id")),
+          Unique(tbl = "votes", cols = List("id")),
+          Unique(tbl = "courses", cols = List("identifier_uuid")),
+          Unique(tbl = "friendly_id_slugs", cols = List("slug", "sluggable_type", "scope")),
+          Unique(tbl = "lesson_completions", cols = List("lesson_id", "user_id")),
+          Unique(tbl = "lessons", cols = List("identifier_uuid", "section_id")),
+          Unique(tbl = "lessons", cols = List("slug", "section_id")),
+          Unique(tbl = "path_prerequisites", cols = List("path_id", "prerequisite_id")),
+          Unique(tbl = "paths", cols = List("identifier_uuid")),
+          Unique(tbl = "paths", cols = List("slug")),
+          Unique(tbl = "points", cols = List("discord_id")),
+          Unique(tbl = "project_submissions", cols = List("user_id", "lesson_id")),
+          Unique(tbl = "sections", cols = List("identifier_uuid")),
+          Unique(tbl = "users", cols = List("email")),
+          Unique(tbl = "users", cols = List("confirmation_token")),
+          Unique(tbl = "users", cols = List("reset_password_token")),
+          ForeignKeyNonNull(fromTbl = "courses", fromCol = "path_id", toTbl = "paths", toCol = "id"),
+          ForeignKeyNonNull(
+            fromTbl = "flags",
+            fromCol = "flagger_id",
+            toTbl = "users",
+            toCol = "id"
+          ),
+          ForeignKeyNonNull(
+            fromTbl = "flags",
+            fromCol = "project_submission_id",
+            toTbl = "project_submissions",
+            toCol = "id"
+          ),
+          ForeignKey(fromTbl = "flags", fromCol = "resolved_by_id", toTbl = "users", toCol = "id"),
+          ForeignKeyNonNull(
+            fromTbl = "lesson_completions",
+            fromCol = "user_id",
+            toTbl = "users",
+            toCol = "id"
+          ),
+          ForeignKeyNonNull(
+            fromTbl = "lesson_completions",
+            fromCol = "lesson_id",
+            toTbl = "lessons",
+            toCol = "id"
+          ),
+          ForeignKeyNonNull(
+            fromTbl = "lessons",
+            fromCol = "section_id",
+            toTbl = "sections",
+            toCol = "id"
+          ),
+          OneOfString(tbl = "notifications", col = "recipient_type", allowedValues = List("User")),
+          ForeignKeyNonNull(
+            fromTbl = "notifications",
+            fromCol = "recipient_id",
+            toTbl = "users",
+            toCol = "id"
+          ),
+          ForeignKeyNonNull(
+            fromTbl = "path_prerequisites",
+            fromCol = "path_id",
+            toTbl = "paths",
+            toCol = "id"
+          ),
+          ForeignKeyNonNull(
+            fromTbl = "path_prerequisites",
+            fromCol = "prerequisite_id",
+            toTbl = "paths",
+            toCol = "id"
+          ),
+          ForeignKeyNonNull(
+            fromTbl = "project_submissions",
+            fromCol = "user_id",
+            toTbl = "users",
+            toCol = "id"
+          ),
+          ForeignKeyNonNull(
+            fromTbl = "project_submissions",
+            fromCol = "lesson_id",
+            toTbl = "lessons",
+            toCol = "id"
+          ),
+          ForeignKeyNonNull(
+            fromTbl = "sections",
+            fromCol = "course_id",
+            toTbl = "courses",
+            toCol = "id"
+          ),
+          ForeignKeyNonNull(
+            fromTbl = "user_providers",
+            fromCol = "user_id",
+            toTbl = "users",
+            toCol = "id"
+          ),
+          ForeignKeyNonNull(fromTbl = "users", fromCol = "path_id", toTbl = "paths", toCol = "id"),
+          NonNull(tbl = "votes", col = "votable_type"),
+          OneOfString(
+            tbl = "votes",
+            col = "votable_type",
+            allowedValues = List("ProjectSubmission")
+          ),
+          ForeignKeyNonNull(
+            fromTbl = "votes",
+            fromCol = "votable_id",
+            toTbl = "project_submissions",
+            toCol = "id"
+          ),
+          NonNull(tbl = "votes", col = "voter_type"),
+          OneOfString(tbl = "votes", col = "voter_type", allowedValues = List("User")),
+          ForeignKeyNonNull(fromTbl = "votes", fromCol = "voter_id", toTbl = "users", toCol = "id"),
+          NonNull(tbl = "admin_flashes", col = "message"),
+          StringIsNotEmpty(tbl = "admin_flashes", col = "message"),
+          NonNull(tbl = "admin_flashes", col = "expires"),
+          NonNull(tbl = "courses", col = "title"),
+          NonNull(tbl = "courses", col = "position"),
+          NonNull(tbl = "lessons", col = "content"),
+          StringIsNotEmpty(tbl = "flags", col = "reason"),
+          OneOfInt(tbl = "flags", col = "status", allowedValues = List(0L, 1L)),
+          OneOfInt(tbl = "flags", col = "taken_action", allowedValues = List(0L, 1L, 2L, 3L)),
+          NonNull(tbl = "paths", col = "title"),
+          StringIsNotEmpty(tbl = "paths", col = "title"),
+          NonNull(tbl = "paths", col = "description"),
+          StringIsNotEmpty(tbl = "paths", col = "description"),
+          NonNull(tbl = "paths", col = "position"),
+          NonNull(tbl = "project_submissions", col = "repo_url"),
+          StringIsNotEmpty(tbl = "project_submissions", col = "repo_url"),
+          NonNull(tbl = "sections", col = "title"),
+          NonNull(tbl = "users", col = "username"),
+          StringIsNotEmpty(tbl = "users", col = "username"),
+          QueryIsSetContainedIn(
+            sql1 = "SELECT `id`, `lesson_identifier_uuid` FROM `lesson_completions`",
+            sql2 = "SELECT `lesson_completions`.`id`, `lessons`.`identifier_uuid` FROM `lesson_completions` INNER JOIN `lessons` ON `lesson_completions`.`lesson_id` = `lessons`.`id`"
+          ),
+          QueryIsSetContainedIn(
+            sql1 = "SELECT `id`, `course_id` FROM `lesson_completions`",
+            sql2 = "SELECT `lesson_completions`.`id`, `sections`.`course_id` FROM `lesson_completions` INNER JOIN `lessons` ON `lesson_completions`.`lesson_id` = `lessons`.`id` INNER JOIN `sections` ON `lessons`.`section_id` = `sections`.`id`"
+          ),
+          QueryIsSetContainedIn(
+            sql1 = "SELECT `id`, `path_id` FROM `lesson_completions`",
+            sql2 = "SELECT `lesson_completions`.`id`, `courses`.`path_id` FROM `lesson_completions` INNER JOIN `lessons` ON `lesson_completions`.`lesson_id` = `lessons`.`id` INNER JOIN `sections` ON `lessons`.`section_id` = `sections`.`id` INNER JOIN `courses` ON `sections`.`course_id` = `courses`.`id`"
+          ),
+          NonNull(tbl = "admin_flashes", col = "created_at"),
+          NonNull(tbl = "courses", col = "created_at"),
+          NonNull(tbl = "flags", col = "created_at"),
+          NonNull(tbl = "lesson_completions", col = "created_at"),
+          NonNull(tbl = "lessons", col = "created_at"),
+          NonNull(tbl = "notifications", col = "created_at"),
+          NonNull(tbl = "path_prerequisites", col = "created_at"),
+          NonNull(tbl = "paths", col = "created_at"),
+          NonNull(tbl = "project_submissions", col = "created_at"),
+          NonNull(tbl = "sections", col = "created_at"),
+          NonNull(tbl = "success_stories", col = "created_at"),
+          NonNull(tbl = "user_providers", col = "created_at"),
+          NonNull(tbl = "users", col = "created_at"),
+          NonNull(tbl = "votes", col = "created_at"),
+          NonNull(tbl = "admin_flashes", col = "updated_at"),
+          NonNull(tbl = "courses", col = "updated_at"),
+          NonNull(tbl = "flags", col = "updated_at"),
+          NonNull(tbl = "lesson_completions", col = "updated_at"),
+          NonNull(tbl = "lessons", col = "updated_at"),
+          NonNull(tbl = "notifications", col = "updated_at"),
+          NonNull(tbl = "path_prerequisites", col = "updated_at"),
+          NonNull(tbl = "paths", col = "updated_at"),
+          NonNull(tbl = "project_submissions", col = "updated_at"),
+          NonNull(tbl = "sections", col = "updated_at"),
+          NonNull(tbl = "success_stories", col = "updated_at"),
+          NonNull(tbl = "user_providers", col = "updated_at"),
+          NonNull(tbl = "users", col = "updated_at"),
+          NonNull(tbl = "votes", col = "updated_at"),
+          OneOfString(
+            tbl = "users",
+            col = "email",
+            allowedValues = List("foo@example.com", "bar@example.com", "baz@example.com")
+          ),
+          NullableStringsNotEmpty()
+        )
+      )
+    )
+  ),
+  sut = MainSutConfig(
+    commandLineBase = List(
+      "/home/ubuntu/dse/jruby/bin/ruby",
+      "-Xconsistent.hashing=true",
+      "/home/ubuntu/dse/theodinproject/bin/rspec_dse",
+      "spec/controllers/invoke_all_controller_spec.rb"
+    ),
+    commandLineAddition = List("--example", "SitemapController#index"),
+    cwd = Some(value = "/home/ubuntu/dse/theodinproject"),
+    mode = Socket
+  ),
+  solver = Some(
+    value = MainConcolicSolverConfig(
+      tblRowBound = 2,
+      queryRowBound = Some(value = 1),
+      doRecomputeInversions = None,
+      isQueryRowBoundStrict = None
+    )
+  ),
+  scalarInputs = List(
+    ScalarInput(name = "now", vk = Timestamp, constraints = None),
+    ScalarInput(name = "user_id", vk = Long, constraints = None)
+  )
+)
+2024-09-30 15:34:02,968 INFO [sbt-bg-threads-1] e.b.c.n.p.c.PrintDbConstraints4Blockaid$ [PrintDbConstraints4Blockaid.scala:51] Unsupported constraint: OneOfString(notifications,recipient_type,List(User))
+2024-09-30 15:34:02,970 INFO [sbt-bg-threads-1] e.b.c.n.p.c.PrintDbConstraints4Blockaid$ [PrintDbConstraints4Blockaid.scala:51] Unsupported constraint: OneOfString(votes,votable_type,List(ProjectSubmission))
+2024-09-30 15:34:02,970 INFO [sbt-bg-threads-1] e.b.c.n.p.c.PrintDbConstraints4Blockaid$ [PrintDbConstraints4Blockaid.scala:51] Unsupported constraint: OneOfString(votes,voter_type,List(User))
+2024-09-30 15:34:02,970 INFO [sbt-bg-threads-1] e.b.c.n.p.c.PrintDbConstraints4Blockaid$ [PrintDbConstraints4Blockaid.scala:51] Unsupported constraint: StringIsNotEmpty(admin_flashes,message)
+2024-09-30 15:34:02,970 INFO [sbt-bg-threads-1] e.b.c.n.p.c.PrintDbConstraints4Blockaid$ [PrintDbConstraints4Blockaid.scala:51] Unsupported constraint: StringIsNotEmpty(flags,reason)
+2024-09-30 15:34:02,971 INFO [sbt-bg-threads-1] e.b.c.n.p.c.PrintDbConstraints4Blockaid$ [PrintDbConstraints4Blockaid.scala:51] Unsupported constraint: OneOfInt(flags,status,List(0, 1))
+2024-09-30 15:34:02,971 INFO [sbt-bg-threads-1] e.b.c.n.p.c.PrintDbConstraints4Blockaid$ [PrintDbConstraints4Blockaid.scala:51] Unsupported constraint: OneOfInt(flags,taken_action,List(0, 1, 2, 3))
+2024-09-30 15:34:02,971 INFO [sbt-bg-threads-1] e.b.c.n.p.c.PrintDbConstraints4Blockaid$ [PrintDbConstraints4Blockaid.scala:51] Unsupported constraint: StringIsNotEmpty(paths,title)
+2024-09-30 15:34:02,971 INFO [sbt-bg-threads-1] e.b.c.n.p.c.PrintDbConstraints4Blockaid$ [PrintDbConstraints4Blockaid.scala:51] Unsupported constraint: StringIsNotEmpty(paths,description)
+2024-09-30 15:34:02,971 INFO [sbt-bg-threads-1] e.b.c.n.p.c.PrintDbConstraints4Blockaid$ [PrintDbConstraints4Blockaid.scala:51] Unsupported constraint: StringIsNotEmpty(project_submissions,repo_url)
+2024-09-30 15:34:02,971 INFO [sbt-bg-threads-1] e.b.c.n.p.c.PrintDbConstraints4Blockaid$ [PrintDbConstraints4Blockaid.scala:51] Unsupported constraint: StringIsNotEmpty(users,username)
+2024-09-30 15:34:02,973 INFO [sbt-bg-threads-1] e.b.c.n.p.c.PrintDbConstraints4Blockaid$ [PrintDbConstraints4Blockaid.scala:51] Unsupported constraint: OneOfString(users,email,List(foo@example.com, bar@example.com, baz@example.com))
+2024-09-30 15:34:02,973 INFO [sbt-bg-threads-1] e.b.c.n.p.c.PrintDbConstraints4Blockaid$ [PrintDbConstraints4Blockaid.scala:51] Unsupported constraint: NullableStringsNotEmpty()
