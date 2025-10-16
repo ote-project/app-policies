@@ -21,3 +21,9 @@ SELECT 1 FROM taggings WHERE taggings.context IS NULL OR taggings.context <> 'ta
 -- If I receive a notification on a post, I must be able to view the post.
 SELECT notifications.recipient_id, notifications.target_id FROM notifications WHERE notifications.target_type = 'Post'; (SELECT users.id, posts.id FROM users, posts WHERE posts.`public` = true) UNION (SELECT people.owner_id, posts.id FROM people, posts WHERE posts.author_id = people.id) UNION (SELECT share_visibilities.user_id, posts.id FROM share_visibilities, posts WHERE share_visibilities.shareable_id = posts.id AND share_visibilities.shareable_type = 'Post');
 
+-- Boolean columns.
+-- `contacts`.`sharing` is non-null by schema.
+SELECT * FROM `contacts`; SELECT * FROM `contacts` WHERE `contacts`.`sharing` = TRUE OR `contacts`.`sharing` = FALSE;
+-- `profiles`.`public_details` is never null by application code.
+-- TODO(zhangwen): We should be able to deal with `public_details` being NULL, but there's a limitation in Ote's policy generation that assumes a Boolean column is non-null.
+SELECT * FROM `profiles`; SELECT * FROM `profiles` WHERE `profiles`.`public_details` = TRUE OR `profiles`.`public_details` = FALSE;
